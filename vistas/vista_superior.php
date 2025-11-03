@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="Spanish">
-
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="Tercera 1" content="Proyecto Universitario">
-    <title>Tercera 1</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="Servicios profesionales de mantenimiento, reparación y remodelación">
+    <title>HandyMan Pro</title>
     <link rel="stylesheet" href="./css/main.css">
 </head>
 
 <menu>
     <div class="menu-izquierda">
-        <img src="./img/logo.png" alt="" height="100">
+        <a href="./">
+            <img src="./img/logo.png" alt="Handyman Logo" height="90">
+        </a>
     </div>
+    
     <div class="menu-derecha">
         <div class="menu-container">
             <div class="menu-normal">
                 <a href="./">Inicio</a>
-                <a href="./xbox.php">Xbox</a>
-                <a href="./ps5.php">PS5</a>
-                <a href="./switch.php">Switch</a>
-                <a href="./contacto.php">Contacto</a>
+                <a href="./servicios.php">Services</a>
+                <a href="./sobre.php">About Us</a>
+                <a href="./contacto.php">Contact Us</a>
             </div>
-            <div class="hamburger-icon">
+            <div class="hamburger_icon">
                 <span></span>
                 <span></span>
                 <span></span>

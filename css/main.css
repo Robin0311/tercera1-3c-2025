@@ -1,24 +1,33 @@
+
 * {
-    padding: 0;
-    margin: 0;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #d8ccbc;  /* color de accordion fondo*/
+  color: #333;  /* color de accordion letra*/
 }
 
 menu {
-    width: 100%;
-    height: 100px;
-    background-color: rgb(0, 0, 0);
-    display: flex;
-    flex-direction: row;
+  width: 100%;
+  height: 100px;
+  background-color: #d8ccbc; /* color de header*/
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
 }
 
-.menu-izquierda {
-    width: 150px;
-    height: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
+/*movimiento de la img*/
+.menu-izquierda img {
+  height: 80px;
 }
+
+
+
 
 .menu-derecha {
     width: 90%;
@@ -27,7 +36,7 @@ menu {
     flex-direction: row;
     align-items: center;
     justify-content: end;
-    padding: 0 30px 0 0;
+    padding: 0 0px 0 0;
 }
 
 .menu-derecha a {
@@ -44,16 +53,651 @@ menu {
     box-shadow: 3px 3px 6px 0 white;
 }
 
+/* .menu-container {
+  display: flex;
+  align-items: center;
+} */
+
+
+
+
+.menu-normal a {
+  color: black;
+  text-decoration: none;
+  margin: 0 5px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+/* Efecto hover para el menú principal */
+.menu-normal a:hover {
+  color: #ff0000 !important; /* rojo intenso */
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+
+
+/* .hamburger_icon {
+  width: 32px;
+  height: 24px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-left: 12px;
+  cursor: pointer;
+} */
+/* .hamburger_icon span {
+  display: block;
+  height: 4px;
+  border-radius: 3px;
+  background: #fff;    color hamburger
+} 
+*/
+
+/* CAROUSEL */
+.carousel-container {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  position: relative;
+  background: #091b31;
+}
+.carousel-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s;
+}
+.carousel-container img.active {
+  opacity: 1;
+}
+
+/* ===== HERO SECTION (Texto sobre carousel) ===== */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+}
+
+/* El carrusel va detrás */
+.hero-section .carousel-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-section .carousel-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: brightness(30%); /* 👈 100% = normal, 60% = más oscuro */
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-section .carousel-container img.active {
+  opacity: 1;
+}
+
+/* Contenido textual encima */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  max-width: 650px;
+}
+
+
+
+.hero-content h5 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: #ff4d4d; /* rojo brillante */
+}
+
+.hero-content h1 {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+/* Botones */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;       /* ✅ ancho flexible que se adapta al texto */
+  height: 55px;           /* ✅ altura uniforme */
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: capitalize;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* 🔴 Botón rojo */
+.btn-primary {
+  background-color: #b30000;
+  color: #fff;
+  border: 2px solid #b30000;
+}
+
+.btn-primary:hover {
+  background-color: #d41414;
+  border-color: #d41414;
+  transform: translateY(-3px);
+}
+
+/* ⚪ Botón blanco */
+.btn-secondary {
+  background-color: #fff;
+  color: #1E3A5F;
+  border: 2px solid #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #f2f2f2;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==== SECCIÓN DE INTRODUCCIÓN (entre carousel y cards) ==== */
+.services-intro {
+  background-color: #E6D9C3;
+  text-align: center;
+  padding: 80px 20px 60px;
+  margin-top: -80px; /* sube un poco sobre el carousel */
+  z-index: 10;
+  position: relative;
+}
+
+.intro-subtitle {
+  color: #d3302f; /* rojo elegante */
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.intro-title {
+  font-size: 48px;
+  font-weight: 900;
+  color: #333;
+  margin-bottom: 18px;
+  line-height: 1.1;
+}
+
+.intro-divider {
+  width: 80px;
+  height: 4px;
+  background-color: #c59a6c; /* dorado */
+  border-radius: 2px;
+  margin: 0 auto 25px;
+}
+
+.intro-description {
+  font-size: 17px;
+  color: #555;
+  max-width: 750px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.intro-description .highlight {
+  color: #c21e08;
+  font-weight: 700;
+}
+
+/* CARDS */
+/* ==== CARDS (Diseño base) ==== */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  justify-items: center;
+  padding: 60px 40px;
+  background-color: #E6D9C3; /* beige técnico */
+}
+
+
+/* ==== CARD MEJORADA ==== */
+.card-item {
+  width: 100%;
+  max-width: 360px;
+  background: #fdfdfc; /* tono cálido, no blanco puro */
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Imagen */
+.card-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 3px solid #b30000; /* color de marca */
+}
+
+/* Contenido */
+.card-info {
+  padding: 25px 22px 30px;
+  text-align: center; /* centrado */
+  background: linear-gradient(to bottom, #ede3d4, #f4ede3); /* gradiente sutil */
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.03); /* sombra interna para relieve */
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Título */
+.card-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #a1140f; /* rojo vino */
+  margin-bottom: 10px;
+}
+
+/* Descripción */
+.card-desc {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* Botón centrado */
+.card-cta {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(145deg, #5a3a2b, #3e251a);
+
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card-cta:hover {
+  background: linear-gradient(145deg, #b30000, #8a0000);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(179, 0, 0, 0.3);
+}
+
+/* Hover general */
+/* ==== Efecto hover elegante ==== */
+/* ==== Efecto hover elegante (oscurecer toda la card) ==== */
+.card-item {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+/* Capa oscura que cubre TODO el card */
+/* ==== Efecto hover elegante (oscurecer toda la card) ==== */
+.card-item {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+/* Capa oscura que cubre TODO el card */
+.card-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0); /* inicial: transparente */
+  transition: background 0.35s ease;
+  z-index: 1;
+}
+
+/* Cuando pasas el mouse: oscurece todo */
+.card-item:hover::after {
+  background: rgba(0, 0, 0, 0.35); /* 👈 ajusta aquí para hacerlo más o menos oscuro */
+}
+
+/* Asegura que el texto y botón estén encima del oscurecimiento */
+.card-info,
+.card-title,
+.card-desc,
+.card-cta {
+  position: relative;
+  z-index: 2;
+}
+
+/* Movimiento y sombra */
+.card-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+
+
+
+/* ACCORDION */
+/* ==== SECCIÓN WHY CHOOSE US ==== */
+/* ==== SECCIÓN WHY CHOOSE US ==== */
+.why-section {
+  width: 100%;
+  background-color: #f2e9dc; /* mismo color que el fondo de las cards */
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Encabezado */
+.why-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.why-subtitle {
+  color: #a41410;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.why-title {
+  color: #1e3a5f;
+  font-size: 46px;
+  font-weight: 900;
+  transition: color 0.3s ease;
+}
+
+.why-header:hover .why-title {
+  color: #a41410;
+}
+
+/* Contenedor de las cards */
+.why-cards-container {
+  width: 90%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-content: center;
+}
+
+/* Cards */
+.why-card {
+  background-color: #fffaf5;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  text-align: left;
+  border-top: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-4px);
+  border-top: 4px solid #a41410;
+}
+
+/* Título con icono */
+.why-card-title {
+  cursor: pointer;
+  position: relative;
+  font-weight: 800;
+  color: #1e3a5f;
+  transition: color 0.3s ease;
+}
+
+.why-card-title::after {
+  content: "›";
+  position: absolute;
+  right: 10px;
+  top: 0;
+  transform: rotate(90deg);
+  transition: transform 0.3s ease, color 0.3s ease;
+  color: #a41410;
+  font-weight: bold;
+}
+
+.why-card.active .why-card-title::after {
+  transform: rotate(-90deg);
+}
+
+.why-card:hover .why-card-title {
+  color: #a41410;
+}
+
+/* Contenido oculto */
+.why-card-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.why-card.active .why-card-content {
+  max-height: 250px;
+  opacity: 1;
+}
+
+/* Línea decorativa */
+.underline {
+  width: 30px;
+  height: 3px;
+  background: #a41410;
+  border-radius: 2px;
+  margin: 10px 0;
+}
+
+.why-card p {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Card activa (efecto visual adicional) */
+.why-card.active {
+  border-top: 3px solid #a41410;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==== SECCIÓN SERVICIOS ==== */
+.servicios-section {
+  background-color: #f2e9dc; /* Beige base */
+  padding: 80px 0;
+  text-align: center;
+}
+
+.servicios-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.servicios-title {
+  color: #1e3a5f;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.servicios-subtitle {
+  color: #a41410;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.servicios-subtext {
+  color: #333;
+  margin-bottom: 40px;
+  font-size: 0.95rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.servicio-card {
+  background-color: #fffaf5; /* Beige más claro que el fondo */
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.servicio-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.servicio-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.servicio-card h3 {
+  color: #a41410;
+  font-size: 1.2rem;
+  margin: 15px 20px 10px;
+  font-weight: 800;
+}
+
+.servicio-card p {
+  color: #444;
+  font-size: 0.95rem;
+  margin: 0 20px 20px;
+  line-height: 1.6;
+}
+
+
+
+/* CONTACT FORM */
+.contact-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 60px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+.contact-section h2 {
+  text-align: center;
+  color: #1e3a5f;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.contact-section p {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 16px;
+  color: #555;
+}
+.contact-form .form-group { margin-bottom: 20px; }
+.contact-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #333;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  transition: border-color 0.3s;
+  background: #fff;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #1e3a5f;
+  outline: none;
+}
+.btn-enviar {
+  background-color: #1e3a5f;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+  transition: background-color 0.3s;
+}
+.btn-enviar:hover { background-color: #3b82f6; }
+.form-message { text-align: center; margin-top: 15px; font-weight: bold; }
+.form-message.error { color: #dc2626; }
+.form-message.success { color: #16a34a; }
+
+
+
+/* FOOTER */
+footer {
+  width: 100%;
+  background-color: #e9dcc9; /* beige claro, ligeramente más oscuro que el body */
+  color: #1e3a5f; /* texto azul oscuro para contraste */
+  text-align: center;
+  padding: 25px 0;
+  margin-top: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-top: 2px solid #a41410; /* línea roja decorativa superior */
+}
+
+
+/* Responsive */
 @media screen and (max-width: 1000px) {
-    
-    .menu-container {
+  
+  .menu-container {
         width: 100%;
         height: 100%;
         display: flex;
         flex-direction: row;
         justify-content: flex-end;
         align-items: center;
-        padding-right: 10px;
+        padding-right: 1px;
     }
 
 
@@ -61,7 +705,7 @@ menu {
         display: none;
     }
 
-    .hamburger-icon {
+    .hamburger_icon {
         width: 40px;
         height: 30px;
         display: flex;
@@ -69,26 +713,143 @@ menu {
         justify-content: space-between;
     }
 
-    .hamburger-icon span {
+    .hamburger_icon span {
         background-color: white;
         width: 100%;
         height: 6px;
         display: block;
         border-radius: 3px;
     }
+.menu-container.menu-open .menu-normal {
+    position: absolute;
+    top: 58px; /* un poco más arriba */
+    right: 85px; /* más cerca del ícono */
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 20;
+    width: 150px; /* más angosto */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transform: translateY(-15px);
+    animation: slideFadeIn 0.8s ease forwards;
+}
 
-    .menu-container.menu-open .menu-normal {
-        padding: 0;
-        background-color: rgb(0, 0, 0);
-        z-index: 2;
-        width: auto;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        margin: 250px 30px 0 0;
-        border-radius: 20px;
+/* Botones del menú */
+.menu-container.menu-open .menu-normal a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    height: 34px;
+    margin: 5px 0;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #111, #222);
+    box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.15),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.9),
+        0 1px 8px rgba(255, 255, 255, 0.05);
+    transition: all 0.35s ease;
+}
+
+/* 👇 agrega esto justo debajo */
+.menu-container.menu-open .menu-normal a:hover {
+    color: #ff0000; /* rojo brillante */
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+
+  .servicios-title {
+    font-size: 2rem;
+  }
+  .servicio-card img {
+    height: 150px;
+  }
+
+
+    footer {
+    background-color: #e9dcc9; /* Beige claro */
+    color: #1e3a5f; /* Azul oscuro */
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 14px;
+    border-top: 2px solid #a41410; /* Línea roja */
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .footer-content {
+    width: 95%;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .footer-divider {
+    width: 40px;
+    height: 3px;
+    background-color: #a41410;
+    margin: 10px auto;
+    border-radius: 2px;
+  }
+
+  .footer-content p {
+    margin: 6px 0;
+    font-size: 13.5px;
+    color: #1e3a5f;
+  }
+
+  .footer-content span.designer {
+    color: #a41410;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+
+  .footer-content span.designer:hover {
+    color: #1e3a5f;
+  }
+/* Animación */
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
+
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 40px 20px;
+  }
+
+  .card-item img {
+    height: 200px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+  }
+
+  .card-cta {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+  .carousel-container { height: 260px; }
+}
+
